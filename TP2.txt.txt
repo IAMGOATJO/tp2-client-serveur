@@ -1,0 +1,712 @@
+TP2.txt
+
+
+goatjo@hp:~$ ls -la ~/Bureau
+total 8
+drwxr-xr-x  2 goatjo goatjo 4096 nov.  20 09:56 .
+drwxr-x--- 15 goatjo goatjo 4096 nov.  28 00:22 ..
+goatjo@hp:~$ mkdir -p ~/tp2 && cp -r /mnt/hgfs/tp2/{scolarite.sql,utilisateurs_tp2.sql,volume.sql,volume_annuler.sql,"Apptiere 3"} ~/tp2/ && cd ~/tp2 && sudo mysql < scolarite.sql && sudo mysql < utilisateurs_tp2.sql
+[sudo] Mot de passe de goatjo : 
+goatjo@hp:~/tp2$ sudo apt update && sudo apt install -y apache2 php libapache2-mod-php php-mysql && sudo systemctl enable --now apache2
+Réception de :1 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Réception de :2 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1 312 kB]
+Réception de :3 http://security.ubuntu.com/ubuntu noble-security/main Translation-en [260 kB]
+Réception de :4 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1 290 kB]
+Réception de :5 http://security.ubuntu.com/ubuntu noble-security/universe Translation-en [274 kB]
+Atteint :6 http://archive.ubuntu.com/ubuntu noble InRelease                    
+Atteint :7 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Atteint :8 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+3 262 ko réceptionnés en 19s (169 ko/s)
+Lecture des listes de paquets... Fait
+Construction de l'arbre des dépendances... Fait
+Lecture des informations d'état... Fait      
+27 paquets peuvent être mis à jour. Exécutez « apt list --upgradable » pour les voir.
+Lecture des listes de paquets... Fait
+Construction de l'arbre des dépendances... Fait
+Lecture des informations d'état... Fait      
+apache2 est déjà la version la plus récente (2.4.58-1ubuntu8.21).
+php est déjà la version la plus récente (2:8.3+93ubuntu2).
+libapache2-mod-php est déjà la version la plus récente (2:8.3+93ubuntu2).
+php-mysql est déjà la version la plus récente (2:8.3+93ubuntu2).
+0 mis à jour, 0 nouvellement installés, 0 à enlever et 27 non mis à jour.
+Synchronizing state of apache2.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable apache2
+goatjo@hp:~/tp2$ sudo rm -rf /var/www/html/app3tiers && sudo cp -r ~/tp2/"Apptiere 3" /var/www/html/app3tiers && ls -la /var/www/html/app3tiers
+total 28
+dr-xr-xr-x 3 root root 4096 déc.  15 23:19 .
+drwxr-xr-x 4 root root 4096 déc.  15 23:19 ..
+-rwxr-xr-x 1 root root  670 déc.  15 23:19 classement.php
+dr-xr-xr-x 2 root root 4096 déc.  15 23:19 inc
+-rwxr-xr-x 1 root root 1158 déc.  15 23:19 index.php
+-rwxr-xr-x 1 root root  766 déc.  15 23:19 releve.php
+-rwxr-xr-x 1 root root  819 déc.  15 23:19 style.css
+goatjo@hp:~/tp2$ ^[[200~sudo systemctl status mariadb --no-pager || sudo systemctl status mysql --no-pager~
+sudo : commande introuvable
+systemctl : l'option « --no-pager~ » n'a pas été reconnue
+goatjo@hp:~/tp2$ sudo systemctl status mariadb --no-pager || sudo systemctl status mysql --no-pager
+● mariadb.service - MariaDB 10.11.14 database server
+     Loaded: loaded (/usr/lib/systemd/system/mariadb.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2026-12-15 22:16:32 GMT; 1h 16min ago
+       Docs: man:mariadbd(8)
+             https://mariadb.com/kb/en/library/systemd/
+   Main PID: 1604 (mariadbd)
+     Status: "Taking your SQL requests now..."
+      Tasks: 9 (limit: 20985)
+     Memory: 128.9M (peak: 130.0M)
+        CPU: 5.578s
+     CGroup: /system.slice/mariadb.service
+             └─1604 /usr/sbin/mariadbd
+
+déc. 15 22:16:31 hp mariadbd[1604]: 2026-12-15 22:16:31 0 [Note] InnoDB: L…pool
+déc. 15 22:16:31 hp mariadbd[1604]: 2026-12-15 22:16:31 0 [Warning] You ne…ork.
+déc. 15 22:16:31 hp mariadbd[1604]: 2026-12-15 22:16:31 0 [Note] InnoDB: B…6:31
+déc. 15 22:16:31 hp mariadbd[1604]: 2026-12-15 22:16:31 0 [Note] Server so…06'.
+déc. 15 22:16:31 hp mariadbd[1604]: 2026-12-15 22:16:31 0 [Note] /usr/sbin…ons.
+déc. 15 22:16:31 hp mariadbd[1604]: Version: '10.11.14-MariaDB-0ubuntu0.24…4.04
+déc. 15 22:16:32 hp systemd[1]: Started mariadb.service - MariaDB 10.11.1…rver.
+déc. 15 22:16:32 hp /etc/mysql/debian-start[2002]: Upgrading MariaDB tables…ry.
+déc. 15 22:16:33 hp /etc/mysql/debian-start[2032]: Checking for insecure ro…ts.
+déc. 15 22:16:33 hp /etc/mysql/debian-start[2036]: Triggering myisam-recove…les
+Hint: Some lines were ellipsized, use -l to show in full.
+goatjo@hp:~/tp2$ ls -la /var/www/html/app3tiers/inc && head -n 50 /var/www/html/app3tiers/inc/*
+total 20
+dr-xr-xr-x 2 root root 4096 déc.  15 23:19 .
+dr-xr-xr-x 3 root root 4096 déc.  15 23:19 ..
+-rwxr-xr-x 1 root root  415 déc.  15 23:19 config.php
+-rwxr-xr-x 1 root root  840 déc.  15 23:19 gabarit.php
+-rwxr-xr-x 1 root root 2909 déc.  15 23:19 metier.php
+==> /var/www/html/app3tiers/inc/config.php <==
+<?php
+// inc/config.php — Paramètres de connexion à la base (TIER 3).
+// Ce fichier reste sur le SERVEUR D'APPLICATION (VM2) : les clients ne le voient jamais.
+// Requis par Apache, il est EXÉCUTÉ (et ne produit aucune sortie) : son contenu n'est jamais envoyé.
+const BDD_HOTE = '192.168.56.11';
+const BDD_BASE = 'scolarite';
+const BDD_UTILISATEUR = 'app_scolarite';
+const BDD_MOT_DE_PASSE = 'AppScol@2026';
+
+==> /var/www/html/app3tiers/inc/gabarit.php <==
+<?php
+// inc/gabarit.php — Présentation commune (le HTML est GÉNÉRÉ par le serveur).
+function entete(string $titre): void { ?>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><?= h($titre) ?> — Scolarité</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><header><h1>Scolarité — application 3-tiers</h1>
+<nav><a href="index.php">Étudiants</a> · <a href="classement.php">Classement</a></nav>
+<p class="info">Page produite par le serveur d'application <strong><?= h(gethostname()) ?></strong>
+(<?= h($_SERVER['SERVER_ADDR'] ?? '') ?>) — version <?= VERSION_APPLI ?></p></header><main>
+<?php }
+function pied(): void { ?>
+</main><footer>UCAD · ESP · Département Génie Informatique — TP ACSW</footer></body></html>
+<?php }
+
+==> /var/www/html/app3tiers/inc/metier.php <==
+<?php
+// inc/metier.php — LOGIQUE MÉTIER de l'application (tier 2, serveur d'application).
+// Une seule copie pour tous les clients : modifier une règle ici la change pour tout le monde.
+require_once __DIR__ . '/config.php';
+
+const VERSION_APPLI = '1.0';
+const SEUIL_VALIDATION = 10.0;   // règle métier n°1
+
+function bdd(): PDO {
+    static $pdo = null;
+    if ($pdo === null) {
+        $dsn = 'mysql:host=' . BDD_HOTE . ';dbname=' . BDD_BASE . ';charset=utf8mb4';
+        $pdo = new PDO($dsn, BDD_UTILISATEUR, BDD_MOT_DE_PASSE, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_TIMEOUT => 5,
+        ]);
+    }
+    return $pdo;
+}
+
+// Règle métier n°2 : moyenne pondérée par les crédits, calculée PAR LE SGBD.
+const SQL_MOYENNE = 'SUM(n.valeur * e.credits) / SUM(e.credits)';
+
+function etudiants(?string $filiere): array {
+    $sql = 'SELECT matricule, prenom, nom, filiere FROM etudiant';
+    $params = [];
+    if ($filiere) { $sql .= ' WHERE filiere = ?'; $params[] = $filiere; }
+    $req = bdd()->prepare($sql . ' ORDER BY nom, prenom LIMIT 200');
+    $req->execute($params);
+    return $req->fetchAll();
+}
+
+function releve(string $matricule): ?array {
+    $req = bdd()->prepare('SELECT matricule, prenom, nom, filiere FROM etudiant WHERE matricule = ?');
+    $req->execute([$matricule]);
+    $etu = $req->fetch();
+    if (!$etu) return null;
+    $req = bdd()->prepare('SELECT e.code, e.intitule, e.credits, n.valeur
+                           FROM note n JOIN ec e ON e.code = n.ec
+                           WHERE n.matricule = ? ORDER BY e.code');
+    $req->execute([$matricule]);
+    $etu['notes'] = $req->fetchAll();
+    $req = bdd()->prepare('SELECT ' . SQL_MOYENNE . ' AS moyenne
+                           FROM note n JOIN ec e ON e.code = n.ec WHERE n.matricule = ?');
+    $req->execute([$matricule]);
+    $etu['moyenne'] = (float) $req->fetchColumn();
+    $etu['decision'] = $etu['moyenne'] >= SEUIL_VALIDATION ? 'VALIDÉ' : 'NON VALIDÉ';
+    return $etu;
+}
+goatjo@hp:~/tp2$ sudo sed -i "s/'192.168.56.11'/'127.0.0.1'/" /var/www/html/app3tiers/inc/config.php && grep "BDD_HOTE" /var/www/html/app3tiers/inc/config.php
+const BDD_HOTE = '127.0.0.1';
+goatjo@hp:~/tp2$ mysql -h 127.0.0.1 -u app_scolarite -p'AppScol@2026' -e "SHOW TABLES FROM scolarite;"
+ERROR 1045 (28000): Access denied for user 'app_scolarite'@'localhost' (using password: YES)
+goatjo@hp:~/tp2$ sudo mysql -e "SELECT user, host FROM mysql.user;" && cat ~/tp2/utilisateurs_tp2*
++---------------+---------------+
+| User          | Host          |
++---------------+---------------+
+| etudiant1     | %             |
+| app_scolarite | 192.168.56.12 |
+| mariadb.sys   | localhost     |
+| mysql         | localhost     |
+| root          | localhost     |
++---------------+---------------+
+-- =====================================================================
+-- utilisateurs_tp2.sql — Compte de l'APPLICATION 3-tiers (TP2)
+-- À exécuter sur VM1 :  sudo mariadb < utilisateurs_tp2.sql
+--
+-- Le compte n'est utilisable QUE depuis le serveur d'application (VM2).
+-- Les postes clients n'ont plus besoin d'aucun compte de base de données.
+-- =====================================================================
+DROP USER IF EXISTS 'app_scolarite'@'192.168.56.12';
+CREATE USER 'app_scolarite'@'192.168.56.12' IDENTIFIED BY 'AppScol@2026';
+GRANT SELECT ON scolarite.* TO 'app_scolarite'@'192.168.56.12';
+FLUSH PRIVILEGES;
+goatjo@hp:~/tp2$ sudo mysql -e "CREATE USER IF NOT EXISTS 'app_scolarite'@'localhost' IDENTIFIED BY 'AppScol@2026'; CREATE USER IF NOT EXISTS 'app_scolarite'@'127.0.0.1' IDENTIFIED BY 'AppScol@2026'; GRANT SELECT ON scolarite.* TO 'app_scolarite'@'localhost'; GRANT SELECT ON scolarite.* TO 'app_scolarite'@'127.0.0.1'; FLUSH PRIVILEGES;"
+goatjo@hp:~/tp2$ mysql -h 127.0.0.1 -u app_scolarite -p'AppScol@2026' -e "SHOW TABLES FROM scolarite;
+> "
++---------------------+
+| Tables_in_scolarite |
++---------------------+
+| ec                  |
+| etudiant            |
+| filiere             |
+| note                |
++---------------------+
+goatjo@hp:~/tp2$ cd ~/tp2 && sudo mariadb scolarite < volume.sql && sudo mariadb scolarite -e "SELECT COUNT(*) AS nb_etudiants FROM etudiant; SELECT COUNT(*) AS nb_notes FROM note;"
+[sudo] Mot de passe de goatjo : 
+etudiants
+20030
+notes
+120180
++--------------+
+| nb_etudiants |
++--------------+
+|        20030 |
++--------------+
++----------+
+| nb_notes |
++----------+
+|   120180 |
++----------+
+goatjo@hp:~/tp2$ ^[[200~sudo mariadb -e "SHOW GLOBAL STATUS LIKE 'Bytes_sent';" && time python3 ~/tp2/client_lourd.py && sudo mariadb -e "SHOW GLOBAL STATUS LIKE 'Bytes_sent';"
+sudo : commande introuvable
+goatjo@hp:~/tp2$ sudo mariadb -e "SHOW GLOBAL STATUS LIKE 'Bytes_sent';" && time python3 ~/tp2/client_lourd.py && sudo mariadb -e "SHOW GLOBAL STATUS LIKE 'Bytes_sent';
+> '
+> ^C
+goatjo@hp:~/tp2$ sudo mariadb -e "SHOW GLOBAL STATUS LIKE 'Bytes_sent';" && time python3 ~/tp2/client_lourd.py && sudo mariadb -e "SHOW GLOBAL STATUS LIKE 'Bytes_sent';"
++---------------+-------+
+| Variable_name | Value |
++---------------+-------+
+| Bytes_sent    | 10222 |
++---------------+-------+
+python3: can't open file '/home/goatjo/tp2/client_lourd.py': [Errno 2] No such file or directory
+
+real	0m0,058s
+user	0m0,032s
+sys	0m0,017s
+goatjo@hp:~/tp2$ time curl -s -w "\nTaille octets : %{size_download}\nTemps total : %{time_total}s\n" "[http://192.168.157.133/app3tiers/classement.php](http://192.168.157.133/app3tiers/classement.php)" | tail -n 5
+
+real	0m0,066s
+user	0m0,019s
+sys	0m0,040s
+goatjo@hp:~/tp2$ cd ~/tp2 && sudo mariadb scolarite < volume_annuler.sql && sudo mariadb scolarite -e "SELECT COUNT(*) AS nb_etudiants FROM etudiant; SELECT COUNT(*) AS nb_notes FROM note;"
+notes
+180
++--------------+
+| nb_etudiants |
++--------------+
+|           30 |
++--------------+
++----------+
+| nb_notes |
++----------+
+|      180 |
++----------+
+goatjo@hp:~/tp2$ sudo ufw allow OpenSSH && sudo ufw allow 80/tcp && sudo ufw allow from 127.0.0.1 to any port 3306 proto tcp && sudo ufw allow from 192.168.157.133 to any port 3306 proto tcp
+ERROR: Impossible de trouver un profil correspondant à « OpenSSH »
+goatjo@hp:~/tp2$ sudo ufw allow 22/tcp && sudo ufw allow 80/tcp && sudo ufw allow from 127.0.0.1 to any port 3306 proto tcp && sudo ufw allow from 192.168.157.133 to any port 3306 proto tcp
+Les règles ont été mises à jour
+Les règles ont été mises à jour (IPv6)
+Les règles ont été mises à jour
+Les règles ont été mises à jour (IPv6)
+Les règles ont été mises à jour
+Les règles ont été mises à jour
+goatjo@hp:~/tp2$ sudo ufw deny 3306/tcp && sudo ufw enable && sudo ufw status numbered
+Les règles ont été mises à jour
+Les règles ont été mises à jour (IPv6)
+Le pare-feu est actif et lancé au démarrage du système
+État : actif
+
+     Vers                       Action      De
+     ----                       ------      --
+[ 1] 22/tcp                     ALLOW IN    Anywhere                  
+[ 2] 80/tcp                     ALLOW IN    Anywhere                  
+[ 3] 3306/tcp                   ALLOW IN    127.0.0.1                 
+[ 4] 3306/tcp                   ALLOW IN    192.168.157.133           
+[ 5] 3306/tcp                   DENY IN     Anywhere                  
+[ 6] 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+[ 7] 80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+[ 8] 3306/tcp (v6)              DENY IN     Anywhere (v6)             
+
+goatjo@hp:~/tp2$ 
+goatjo@hp:~/tp2$ sudo ufw disable
+Le pare-feu est arrêté et désactivé lors du démarrage du système
+goatjo@hp:~/tp2$ sudo ufw status
+État : inactif
+goatjo@hp:~/tp2$ find ~ /mnt/hgfs -maxdepth 3 -name "client_lourd.py" 2>/dev/null
+goatjo@hp:~/tp2$ cp /mnt/hgfs/tp2/client_lourd* ~/tp2/client_lourd.py && sudo apt update && sudo apt install -y python3-pymysql
+cp: cible '/home/goatjo/tp2/client_lourd.py': Aucun fichier ou dossier de ce nom
+goatjo@hp:~/tp2$ ls -la /mnt/hgfs/tp2
+total 476
+dr-xr-xr-x 1 root root   4096 déc.  10 22:23  .
+dr-xr-xr-x 1 root root   4192 déc.  16 19:41  ..
+dr-xr-xr-x 1 root root      0 déc.  15 17:02 'Apptiere 3'
+-rwxrwxrwx 1 root root   4529 déc.   2 00:19 'client_lourd (1).py'
+-rwxrwxrwx 1 root root   4529 déc.   2 00:18  client_lourd.py
+-rwxrwxrwx 1 root root   1145 nov.  28 18:17  index.html
+-rwxrwxrwx 1 root root   9725 nov.  28 18:17  scolarite.sql
+-rwxrwxrwx 1 root root 451479 déc.   2 00:17 'TP2_Modele_Client_Serveur _Architectures_2tiers_3tiers_DUT2-TR et L2SRT DGI 2026-202.pdf'
+-rwxrwxrwx 1 root root   1097 nov.  28 18:17  utilisateurs_tp1.sql
+-rwxrwxrwx 1 root root    636 déc.   2 00:18  utilisateurs_tp2.sql
+-rwxrwxrwx 1 root root    636 déc.   2 00:20 'utilisateurs_tp2.sql (1).sql (1)'
+-rwxrwxrwx 1 root root    182 déc.   2 00:18  volume_annuler.sql
+-rwxrwxrwx 1 root root    182 déc.   2 00:19 'volume_annuler.sql (1).sql (1).l'
+-rwxrwxrwx 1 root root    939 déc.   2 00:17  volume.sql
+-rwxrwxrwx 1 root root    939 déc.   2 00:20 'volume.sql (1).sql (1).r'
+goatjo@hp:~/tp2$ cp /mnt/hgfs/tp2/client_lourd.py ~/tp2/client_lourd.py && sudo apt update && sudo apt install -y python3-pymysql
+[sudo] Mot de passe de goatjo : 
+Ign :1 http://archive.ubuntu.com/ubuntu noble InRelease                        
+Ign :2 http://archive.ubuntu.com/ubuntu noble-updates InRelease                
+Ign :3 http://archive.ubuntu.com/ubuntu noble-backports InRelease              
+Ign :4 http://security.ubuntu.com/ubuntu noble-security InRelease              
+Ign :1 http://archive.ubuntu.com/ubuntu noble InRelease
+Ign :2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Ign :3 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Ign :4 http://security.ubuntu.com/ubuntu noble-security InRelease
+Ign :1 http://archive.ubuntu.com/ubuntu noble InRelease
+Ign :2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Ign :3 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Ign :4 http://security.ubuntu.com/ubuntu noble-security InRelease
+Err :1 http://archive.ubuntu.com/ubuntu noble InRelease
+  Connexion à archive.ubuntu.com: 80 (185.125.190.81) impossible. - connect (111: Connexion refusée)
+Err :4 http://security.ubuntu.com/ubuntu noble-security InRelease
+  Connexion à security.ubuntu.com: 80 (91.189.91.81) impossible. - connect (111: Connexion refusée)
+Err :2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :3 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+  Impossible de se connecter à archive.ubuntu.com:http :
+Lecture des listes de paquets... Fait
+Construction de l'arbre des dépendances... Fait
+Lecture des informations d'état... Fait      
+20 paquets peuvent être mis à jour. Exécutez « apt list --upgradable » pour les voir.
+W: Impossible de récupérer http://archive.ubuntu.com/ubuntu/dists/noble/InRelease  Connexion à archive.ubuntu.com: 80 (185.125.190.81) impossible. - connect (111: Connexion refusée)
+W: Impossible de récupérer http://archive.ubuntu.com/ubuntu/dists/noble-updates/InRelease  Impossible de se connecter à archive.ubuntu.com:http :
+W: Impossible de récupérer http://archive.ubuntu.com/ubuntu/dists/noble-backports/InRelease  Impossible de se connecter à archive.ubuntu.com:http :
+W: Impossible de récupérer http://security.ubuntu.com/ubuntu/dists/noble-security/InRelease  Connexion à security.ubuntu.com: 80 (91.189.91.81) impossible. - connect (111: Connexion refusée)
+W: Le téléchargement de quelques fichiers d'index a échoué, ils ont été ignorés, ou les anciens ont été utilisés à la place.
+Lecture des listes de paquets... Fait
+Construction de l'arbre des dépendances... Fait
+Lecture des informations d'état... Fait      
+Paquets suggérés :
+  python-pymysql-doc
+Les NOUVEAUX paquets suivants seront installés :
+  python3-pymysql
+0 mis à jour, 1 nouvellement installés, 0 à enlever et 20 non mis à jour.
+Il est nécessaire de prendre 38,2 ko dans les archives.
+Après cette opération, 169 ko d'espace disque supplémentaires seront utilisés.
+Ign :1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-pymysql all 1.0.2-2ubuntu1.1
+Ign :1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-pymysql all 1.0.2-2ubuntu1.1
+Ign :1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-pymysql all 1.0.2-2ubuntu1.1
+Ign :1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-pymysql all 1.0.2-2ubuntu1.1
+Err :1 http://security.ubuntu.com/ubuntu noble-updates/main amd64 python3-pymysql all 1.0.2-2ubuntu1.1
+  Connexion à archive.ubuntu.com: 80 (185.125.190.81) impossible. - connect (111: Connexion refusée)
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/p/python-pymysql/python3-pymysql_1.0.2-2ubuntu1.1_all.deb  Connexion à archive.ubuntu.com: 80 (185.125.190.81) impossible. - connect (111: Connexion refusée)
+E: Impossible de récupérer certaines archives, peut-être devrez-vous lancer apt-get update ou essayer avec --fix-missing ?
+goatjo@hp:~/tp2$ apt :
+python3 -c "import pymysql; print('pymysql OK')"
+E: L'opération : n'est pas valable
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'pymysql'
+goatjo@hp:~/tp2$ python3 -c "import pymysql; print('pymysql OK')"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'pymysql'
+goatjo@hp:~/tp2$ pip install pymysql --break-system-packages
+La commande « pip » n'a pas été trouvée, mais peut être installée avec :
+sudo apt install python3-pip
+goatjo@hp:~/tp2$ sudo apt install python3-pip
+Lecture des listes de paquets... Fait
+Construction de l'arbre des dépendances... Fait
+Lecture des informations d'état... Fait      
+Les paquets supplémentaires suivants seront installés : 
+  binutils binutils-common binutils-x86-64-linux-gnu build-essential bzip2
+  dpkg-dev fakeroot g++ g++-13 g++-13-x86-64-linux-gnu g++-x86-64-linux-gnu
+  gcc gcc-13 gcc-13-x86-64-linux-gnu gcc-x86-64-linux-gnu javascript-common
+  libalgorithm-diff-perl libalgorithm-diff-xs-perl libalgorithm-merge-perl
+  libasan8 libbinutils libcc1-0 libctf-nobfd0 libctf0 libdpkg-perl
+  libexpat1-dev libfakeroot libfile-fcntllock-perl libgcc-13-dev libgprofng0
+  libhwasan0 libitm1 libjs-jquery libjs-sphinxdoc libjs-underscore liblsan0
+  libpython3-dev libpython3.12-dev libquadmath0 libsframe1 libstdc++-13-dev
+  libtsan2 libubsan1 lto-disabled-list make python3-dev python3-setuptools
+  python3-wheel python3.12-dev zlib1g-dev
+Paquets suggérés :
+  binutils-doc gprofng-gui bzip2-doc debian-keyring g++-multilib
+  g++-13-multilib gcc-13-doc gcc-multilib autoconf automake libtool flex bison
+  gcc-doc gcc-13-multilib gcc-13-locales gdb-x86-64-linux-gnu git bzr
+  libstdc++-13-doc make-doc python-setuptools-doc
+Les NOUVEAUX paquets suivants seront installés :
+  binutils binutils-common binutils-x86-64-linux-gnu build-essential bzip2
+  dpkg-dev fakeroot g++ g++-13 g++-13-x86-64-linux-gnu g++-x86-64-linux-gnu
+  gcc gcc-13 gcc-13-x86-64-linux-gnu gcc-x86-64-linux-gnu javascript-common
+  libalgorithm-diff-perl libalgorithm-diff-xs-perl libalgorithm-merge-perl
+  libasan8 libbinutils libcc1-0 libctf-nobfd0 libctf0 libdpkg-perl
+  libexpat1-dev libfakeroot libfile-fcntllock-perl libgcc-13-dev libgprofng0
+  libhwasan0 libitm1 libjs-jquery libjs-sphinxdoc libjs-underscore liblsan0
+  libpython3-dev libpython3.12-dev libquadmath0 libsframe1 libstdc++-13-dev
+  libtsan2 libubsan1 lto-disabled-list make python3-dev python3-pip
+  python3-setuptools python3-wheel python3.12-dev zlib1g-dev
+0 mis à jour, 51 nouvellement installés, 0 à enlever et 20 non mis à jour.
+Il est nécessaire de prendre 64,8 Mo dans les archives.
+Après cette opération, 237 Mo d'espace disque supplémentaires seront utilisés.
+Souhaitez-vous continuer ? [O/n] O
+Ign :1 http://security.ubuntu.com/ubuntu noble-security/main amd64 binutils-common amd64 2.42-4ubuntu2.12
+Ign :2 http://security.ubuntu.com/ubuntu noble-security/main amd64 libsframe1 amd64 2.42-4ubuntu2.12
+Ign :3 http://security.ubuntu.com/ubuntu noble-security/main amd64 libbinutils amd64 2.42-4ubuntu2.12
+Ign :4 http://security.ubuntu.com/ubuntu noble-security/main amd64 libctf-nobfd0 amd64 2.42-4ubuntu2.12
+Ign :5 http://security.ubuntu.com/ubuntu noble-security/main amd64 libctf0 amd64 2.42-4ubuntu2.12
+Ign :6 http://security.ubuntu.com/ubuntu noble-security/main amd64 libgprofng0 amd64 2.42-4ubuntu2.12
+Ign :7 http://security.ubuntu.com/ubuntu noble-security/main amd64 binutils-x86-64-linux-gnu amd64 2.42-4ubuntu2.12
+Ign :8 http://security.ubuntu.com/ubuntu noble-security/main amd64 binutils amd64 2.42-4ubuntu2.12
+Ign :9 http://security.ubuntu.com/ubuntu noble-security/main amd64 libcc1-0 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :10 http://security.ubuntu.com/ubuntu noble-security/main amd64 libitm1 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :11 http://security.ubuntu.com/ubuntu noble-security/main amd64 libasan8 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :12 http://security.ubuntu.com/ubuntu noble-security/main amd64 liblsan0 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :13 http://security.ubuntu.com/ubuntu noble-security/main amd64 libtsan2 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :14 http://security.ubuntu.com/ubuntu noble-security/main amd64 libubsan1 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :15 http://archive.ubuntu.com/ubuntu noble/main amd64 gcc-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1
+Ign :16 http://archive.ubuntu.com/ubuntu noble/main amd64 gcc amd64 4:13.2.0-7ubuntu1
+Ign :17 http://archive.ubuntu.com/ubuntu noble/main amd64 g++-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1
+Ign :18 http://archive.ubuntu.com/ubuntu noble/main amd64 g++ amd64 4:13.2.0-7ubuntu1
+Ign :19 http://archive.ubuntu.com/ubuntu noble/main amd64 make amd64 4.3-4.1build2
+Ign :20 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 bzip2 amd64 1.0.8-5.1ubuntu0.1
+Ign :21 http://archive.ubuntu.com/ubuntu noble/main amd64 lto-disabled-list all 47
+Ign :22 http://archive.ubuntu.com/ubuntu noble/main amd64 build-essential amd64 12.10ubuntu1
+Ign :23 http://archive.ubuntu.com/ubuntu noble/main amd64 libfakeroot amd64 1.33-1
+Ign :24 http://archive.ubuntu.com/ubuntu noble/main amd64 fakeroot amd64 1.33-1
+Ign :25 http://security.ubuntu.com/ubuntu noble-security/main amd64 libhwasan0 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :26 http://security.ubuntu.com/ubuntu noble-security/main amd64 libquadmath0 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :27 http://security.ubuntu.com/ubuntu noble-security/main amd64 libgcc-13-dev amd64 13.3.0-6ubuntu2~24.04.2
+Ign :28 http://security.ubuntu.com/ubuntu noble-security/main amd64 gcc-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.2
+Ign :29 http://security.ubuntu.com/ubuntu noble-security/main amd64 gcc-13 amd64 13.3.0-6ubuntu2~24.04.2
+Ign :30 http://security.ubuntu.com/ubuntu noble-security/main amd64 libstdc++-13-dev amd64 13.3.0-6ubuntu2~24.04.2
+Ign :31 http://security.ubuntu.com/ubuntu noble-security/main amd64 g++-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.2
+Ign :32 http://security.ubuntu.com/ubuntu noble-security/main amd64 g++-13 amd64 13.3.0-6ubuntu2~24.04.2
+Ign :33 http://security.ubuntu.com/ubuntu noble-security/main amd64 libdpkg-perl all 1.22.6ubuntu6.7
+Ign :34 http://security.ubuntu.com/ubuntu noble-security/main amd64 dpkg-dev all 1.22.6ubuntu6.7
+Ign :35 http://archive.ubuntu.com/ubuntu noble/main amd64 javascript-common all 11+nmu1
+Ign :36 http://archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-diff-perl all 1.201-1
+Ign :37 http://archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-diff-xs-perl amd64 0.04-8build3
+Ign :38 http://archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-merge-perl all 0.08-5
+Ign :39 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libexpat1-dev amd64 2.6.1-2ubuntu0.9
+Ign :40 http://archive.ubuntu.com/ubuntu noble/main amd64 libfile-fcntllock-perl amd64 0.22-4ubuntu5
+Ign :41 http://archive.ubuntu.com/ubuntu noble/main amd64 libjs-jquery all 3.6.1+dfsg+~3.5.14-1
+Ign :42 http://archive.ubuntu.com/ubuntu noble/main amd64 libjs-underscore all 1.13.4~dfsg+~1.11.4-3
+Ign :43 http://archive.ubuntu.com/ubuntu noble/main amd64 libjs-sphinxdoc all 7.2.6-6
+Ign :44 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 zlib1g-dev amd64 1:1.3.dfsg-3.1ubuntu2.3
+Ign :45 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3.12-dev amd64 3.12.3-1ubuntu0.18
+Ign :46 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3-dev amd64 3.12.3-0ubuntu2.1
+Ign :47 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3.12-dev amd64 3.12.3-1ubuntu0.18
+Ign :48 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-dev amd64 3.12.3-0ubuntu2.1
+Ign :49 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-setuptools all 68.1.2-2ubuntu1.2
+Ign :50 http://archive.ubuntu.com/ubuntu noble/universe amd64 python3-wheel all 0.42.0-2
+Ign :51 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3-pip all 24.0+dfsg-1ubuntu1.3
+Ign :1 http://security.ubuntu.com/ubuntu noble-security/main amd64 binutils-common amd64 2.42-4ubuntu2.12
+Ign :2 http://security.ubuntu.com/ubuntu noble-security/main amd64 libsframe1 amd64 2.42-4ubuntu2.12
+Ign :3 http://security.ubuntu.com/ubuntu noble-security/main amd64 libbinutils amd64 2.42-4ubuntu2.12
+Ign :4 http://security.ubuntu.com/ubuntu noble-security/main amd64 libctf-nobfd0 amd64 2.42-4ubuntu2.12
+Ign :5 http://security.ubuntu.com/ubuntu noble-security/main amd64 libctf0 amd64 2.42-4ubuntu2.12
+Ign :6 http://security.ubuntu.com/ubuntu noble-security/main amd64 libgprofng0 amd64 2.42-4ubuntu2.12
+Ign :7 http://security.ubuntu.com/ubuntu noble-security/main amd64 binutils-x86-64-linux-gnu amd64 2.42-4ubuntu2.12
+Ign :8 http://security.ubuntu.com/ubuntu noble-security/main amd64 binutils amd64 2.42-4ubuntu2.12
+Ign :9 http://security.ubuntu.com/ubuntu noble-security/main amd64 libcc1-0 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :10 http://security.ubuntu.com/ubuntu noble-security/main amd64 libitm1 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :11 http://security.ubuntu.com/ubuntu noble-security/main amd64 libasan8 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :12 http://security.ubuntu.com/ubuntu noble-security/main amd64 liblsan0 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :13 http://security.ubuntu.com/ubuntu noble-security/main amd64 libtsan2 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :14 http://security.ubuntu.com/ubuntu noble-security/main amd64 libubsan1 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :15 http://archive.ubuntu.com/ubuntu noble/main amd64 gcc-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1
+Ign :25 http://security.ubuntu.com/ubuntu noble-security/main amd64 libhwasan0 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :16 http://archive.ubuntu.com/ubuntu noble/main amd64 gcc amd64 4:13.2.0-7ubuntu1
+Ign :17 http://archive.ubuntu.com/ubuntu noble/main amd64 g++-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1
+Ign :18 http://archive.ubuntu.com/ubuntu noble/main amd64 g++ amd64 4:13.2.0-7ubuntu1
+Ign :19 http://archive.ubuntu.com/ubuntu noble/main amd64 make amd64 4.3-4.1build2
+Ign :20 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 bzip2 amd64 1.0.8-5.1ubuntu0.1
+Ign :21 http://archive.ubuntu.com/ubuntu noble/main amd64 lto-disabled-list all 47
+Ign :22 http://archive.ubuntu.com/ubuntu noble/main amd64 build-essential amd64 12.10ubuntu1
+Ign :23 http://archive.ubuntu.com/ubuntu noble/main amd64 libfakeroot amd64 1.33-1
+Ign :24 http://archive.ubuntu.com/ubuntu noble/main amd64 fakeroot amd64 1.33-1
+Ign :26 http://security.ubuntu.com/ubuntu noble-security/main amd64 libquadmath0 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :27 http://security.ubuntu.com/ubuntu noble-security/main amd64 libgcc-13-dev amd64 13.3.0-6ubuntu2~24.04.2
+Ign :28 http://security.ubuntu.com/ubuntu noble-security/main amd64 gcc-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.2
+Ign :35 http://archive.ubuntu.com/ubuntu noble/main amd64 javascript-common all 11+nmu1
+Ign :36 http://archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-diff-perl all 1.201-1
+Ign :37 http://archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-diff-xs-perl amd64 0.04-8build3
+Ign :38 http://archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-merge-perl all 0.08-5
+Ign :39 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libexpat1-dev amd64 2.6.1-2ubuntu0.9
+Ign :40 http://archive.ubuntu.com/ubuntu noble/main amd64 libfile-fcntllock-perl amd64 0.22-4ubuntu5
+Ign :41 http://archive.ubuntu.com/ubuntu noble/main amd64 libjs-jquery all 3.6.1+dfsg+~3.5.14-1
+Ign :42 http://archive.ubuntu.com/ubuntu noble/main amd64 libjs-underscore all 1.13.4~dfsg+~1.11.4-3
+Ign :43 http://archive.ubuntu.com/ubuntu noble/main amd64 libjs-sphinxdoc all 7.2.6-6
+Ign :44 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 zlib1g-dev amd64 1:1.3.dfsg-3.1ubuntu2.3
+Ign :29 http://security.ubuntu.com/ubuntu noble-security/main amd64 gcc-13 amd64 13.3.0-6ubuntu2~24.04.2
+Ign :30 http://security.ubuntu.com/ubuntu noble-security/main amd64 libstdc++-13-dev amd64 13.3.0-6ubuntu2~24.04.2
+Ign :31 http://security.ubuntu.com/ubuntu noble-security/main amd64 g++-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.2
+Ign :32 http://security.ubuntu.com/ubuntu noble-security/main amd64 g++-13 amd64 13.3.0-6ubuntu2~24.04.2
+Ign :33 http://security.ubuntu.com/ubuntu noble-security/main amd64 libdpkg-perl all 1.22.6ubuntu6.7
+Ign :34 http://security.ubuntu.com/ubuntu noble-security/main amd64 dpkg-dev all 1.22.6ubuntu6.7
+Ign :45 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3.12-dev amd64 3.12.3-1ubuntu0.18
+Ign :46 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3-dev amd64 3.12.3-0ubuntu2.1
+Ign :47 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3.12-dev amd64 3.12.3-1ubuntu0.18
+Ign :48 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-dev amd64 3.12.3-0ubuntu2.1
+Ign :49 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-setuptools all 68.1.2-2ubuntu1.2
+Ign :50 http://archive.ubuntu.com/ubuntu noble/universe amd64 python3-wheel all 0.42.0-2
+Ign :51 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3-pip all 24.0+dfsg-1ubuntu1.3
+Ign :1 http://security.ubuntu.com/ubuntu noble-security/main amd64 binutils-common amd64 2.42-4ubuntu2.12
+Ign :2 http://security.ubuntu.com/ubuntu noble-security/main amd64 libsframe1 amd64 2.42-4ubuntu2.12
+Ign :3 http://security.ubuntu.com/ubuntu noble-security/main amd64 libbinutils amd64 2.42-4ubuntu2.12
+Ign :4 http://security.ubuntu.com/ubuntu noble-security/main amd64 libctf-nobfd0 amd64 2.42-4ubuntu2.12
+Ign :5 http://security.ubuntu.com/ubuntu noble-security/main amd64 libctf0 amd64 2.42-4ubuntu2.12
+Ign :6 http://security.ubuntu.com/ubuntu noble-security/main amd64 libgprofng0 amd64 2.42-4ubuntu2.12
+Ign :7 http://security.ubuntu.com/ubuntu noble-security/main amd64 binutils-x86-64-linux-gnu amd64 2.42-4ubuntu2.12
+Ign :8 http://security.ubuntu.com/ubuntu noble-security/main amd64 binutils amd64 2.42-4ubuntu2.12
+Ign :9 http://security.ubuntu.com/ubuntu noble-security/main amd64 libcc1-0 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :10 http://security.ubuntu.com/ubuntu noble-security/main amd64 libitm1 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :11 http://security.ubuntu.com/ubuntu noble-security/main amd64 libasan8 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :12 http://security.ubuntu.com/ubuntu noble-security/main amd64 liblsan0 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :13 http://security.ubuntu.com/ubuntu noble-security/main amd64 libtsan2 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :15 http://archive.ubuntu.com/ubuntu noble/main amd64 gcc-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1
+Ign :14 http://security.ubuntu.com/ubuntu noble-security/main amd64 libubsan1 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :25 http://security.ubuntu.com/ubuntu noble-security/main amd64 libhwasan0 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :16 http://archive.ubuntu.com/ubuntu noble/main amd64 gcc amd64 4:13.2.0-7ubuntu1
+Ign :17 http://archive.ubuntu.com/ubuntu noble/main amd64 g++-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1
+Ign :18 http://archive.ubuntu.com/ubuntu noble/main amd64 g++ amd64 4:13.2.0-7ubuntu1
+Ign :19 http://archive.ubuntu.com/ubuntu noble/main amd64 make amd64 4.3-4.1build2
+Ign :20 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 bzip2 amd64 1.0.8-5.1ubuntu0.1
+Ign :21 http://archive.ubuntu.com/ubuntu noble/main amd64 lto-disabled-list all 47
+Ign :22 http://archive.ubuntu.com/ubuntu noble/main amd64 build-essential amd64 12.10ubuntu1
+Ign :23 http://archive.ubuntu.com/ubuntu noble/main amd64 libfakeroot amd64 1.33-1
+Ign :24 http://archive.ubuntu.com/ubuntu noble/main amd64 fakeroot amd64 1.33-1
+Ign :35 http://archive.ubuntu.com/ubuntu noble/main amd64 javascript-common all 11+nmu1
+Ign :36 http://archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-diff-perl all 1.201-1
+Ign :37 http://archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-diff-xs-perl amd64 0.04-8build3
+Ign :38 http://archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-merge-perl all 0.08-5
+Ign :39 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libexpat1-dev amd64 2.6.1-2ubuntu0.9
+Ign :26 http://security.ubuntu.com/ubuntu noble-security/main amd64 libquadmath0 amd64 14.2.0-4ubuntu2~24.04.2
+Ign :27 http://security.ubuntu.com/ubuntu noble-security/main amd64 libgcc-13-dev amd64 13.3.0-6ubuntu2~24.04.2
+Ign :28 http://security.ubuntu.com/ubuntu noble-security/main amd64 gcc-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.2
+Ign :40 http://archive.ubuntu.com/ubuntu noble/main amd64 libfile-fcntllock-perl amd64 0.22-4ubuntu5
+Ign :41 http://archive.ubuntu.com/ubuntu noble/main amd64 libjs-jquery all 3.6.1+dfsg+~3.5.14-1
+Ign :29 http://security.ubuntu.com/ubuntu noble-security/main amd64 gcc-13 amd64 13.3.0-6ubuntu2~24.04.2
+Ign :30 http://security.ubuntu.com/ubuntu noble-security/main amd64 libstdc++-13-dev amd64 13.3.0-6ubuntu2~24.04.2
+Ign :31 http://security.ubuntu.com/ubuntu noble-security/main amd64 g++-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.2
+Ign :32 http://security.ubuntu.com/ubuntu noble-security/main amd64 g++-13 amd64 13.3.0-6ubuntu2~24.04.2
+Ign :33 http://security.ubuntu.com/ubuntu noble-security/main amd64 libdpkg-perl all 1.22.6ubuntu6.7
+Ign :34 http://security.ubuntu.com/ubuntu noble-security/main amd64 dpkg-dev all 1.22.6ubuntu6.7
+Ign :42 http://archive.ubuntu.com/ubuntu noble/main amd64 libjs-underscore all 1.13.4~dfsg+~1.11.4-3
+Ign :43 http://archive.ubuntu.com/ubuntu noble/main amd64 libjs-sphinxdoc all 7.2.6-6
+Ign :44 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 zlib1g-dev amd64 1:1.3.dfsg-3.1ubuntu2.3
+Ign :45 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3.12-dev amd64 3.12.3-1ubuntu0.18
+Ign :46 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3-dev amd64 3.12.3-0ubuntu2.1
+Ign :47 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3.12-dev amd64 3.12.3-1ubuntu0.18
+Ign :48 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-dev amd64 3.12.3-0ubuntu2.1
+Ign :49 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-setuptools all 68.1.2-2ubuntu1.2
+Ign :50 http://archive.ubuntu.com/ubuntu noble/universe amd64 python3-wheel all 0.42.0-2
+Ign :51 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3-pip all 24.0+dfsg-1ubuntu1.3
+Err :1 http://security.ubuntu.com/ubuntu noble-security/main amd64 binutils-common amd64 2.42-4ubuntu2.12
+  Connexion à security.ubuntu.com: 80 (91.189.91.83) impossible. - connect (111: Connexion refusée)
+Err :2 http://security.ubuntu.com/ubuntu noble-security/main amd64 libsframe1 amd64 2.42-4ubuntu2.12
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :3 http://security.ubuntu.com/ubuntu noble-security/main amd64 libbinutils amd64 2.42-4ubuntu2.12
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :4 http://security.ubuntu.com/ubuntu noble-security/main amd64 libctf-nobfd0 amd64 2.42-4ubuntu2.12
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :5 http://security.ubuntu.com/ubuntu noble-security/main amd64 libctf0 amd64 2.42-4ubuntu2.12
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :6 http://security.ubuntu.com/ubuntu noble-security/main amd64 libgprofng0 amd64 2.42-4ubuntu2.12
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :7 http://security.ubuntu.com/ubuntu noble-security/main amd64 binutils-x86-64-linux-gnu amd64 2.42-4ubuntu2.12
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :8 http://security.ubuntu.com/ubuntu noble-security/main amd64 binutils amd64 2.42-4ubuntu2.12
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :9 http://security.ubuntu.com/ubuntu noble-security/main amd64 libcc1-0 amd64 14.2.0-4ubuntu2~24.04.2
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :10 http://security.ubuntu.com/ubuntu noble-security/main amd64 libitm1 amd64 14.2.0-4ubuntu2~24.04.2
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :11 http://security.ubuntu.com/ubuntu noble-security/main amd64 libasan8 amd64 14.2.0-4ubuntu2~24.04.2
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :12 http://security.ubuntu.com/ubuntu noble-security/main amd64 liblsan0 amd64 14.2.0-4ubuntu2~24.04.2
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :13 http://security.ubuntu.com/ubuntu noble-security/main amd64 libtsan2 amd64 14.2.0-4ubuntu2~24.04.2
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :15 http://archive.ubuntu.com/ubuntu noble/main amd64 gcc-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1
+  Connexion à archive.ubuntu.com: 80 (185.125.190.83) impossible. - connect (111: Connexion refusée)
+Err :14 http://security.ubuntu.com/ubuntu noble-security/main amd64 libubsan1 amd64 14.2.0-4ubuntu2~24.04.2
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :25 http://security.ubuntu.com/ubuntu noble-security/main amd64 libhwasan0 amd64 14.2.0-4ubuntu2~24.04.2
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :16 http://archive.ubuntu.com/ubuntu noble/main amd64 gcc amd64 4:13.2.0-7ubuntu1
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :17 http://archive.ubuntu.com/ubuntu noble/main amd64 g++-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :18 http://archive.ubuntu.com/ubuntu noble/main amd64 g++ amd64 4:13.2.0-7ubuntu1
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :19 http://archive.ubuntu.com/ubuntu noble/main amd64 make amd64 4.3-4.1build2
+  Impossible de se connecter à archive.ubuntu.com:http :
+Ign :20 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 bzip2 amd64 1.0.8-5.1ubuntu0.1
+Err :21 http://archive.ubuntu.com/ubuntu noble/main amd64 lto-disabled-list all 47
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :22 http://archive.ubuntu.com/ubuntu noble/main amd64 build-essential amd64 12.10ubuntu1
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :23 http://archive.ubuntu.com/ubuntu noble/main amd64 libfakeroot amd64 1.33-1
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :24 http://archive.ubuntu.com/ubuntu noble/main amd64 fakeroot amd64 1.33-1
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :35 http://archive.ubuntu.com/ubuntu noble/main amd64 javascript-common all 11+nmu1
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :36 http://archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-diff-perl all 1.201-1
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :37 http://archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-diff-xs-perl amd64 0.04-8build3
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :26 http://security.ubuntu.com/ubuntu noble-security/main amd64 libquadmath0 amd64 14.2.0-4ubuntu2~24.04.2
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :27 http://security.ubuntu.com/ubuntu noble-security/main amd64 libgcc-13-dev amd64 13.3.0-6ubuntu2~24.04.2
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :28 http://security.ubuntu.com/ubuntu noble-security/main amd64 gcc-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.2
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :20 http://security.ubuntu.com/ubuntu noble-updates/main amd64 bzip2 amd64 1.0.8-5.1ubuntu0.1
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :29 http://security.ubuntu.com/ubuntu noble-security/main amd64 gcc-13 amd64 13.3.0-6ubuntu2~24.04.2
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :38 http://archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-merge-perl all 0.08-5
+  Impossible de se connecter à archive.ubuntu.com:http :
+Ign :39 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libexpat1-dev amd64 2.6.1-2ubuntu0.9
+Err :40 http://archive.ubuntu.com/ubuntu noble/main amd64 libfile-fcntllock-perl amd64 0.22-4ubuntu5
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :41 http://archive.ubuntu.com/ubuntu noble/main amd64 libjs-jquery all 3.6.1+dfsg+~3.5.14-1
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :42 http://archive.ubuntu.com/ubuntu noble/main amd64 libjs-underscore all 1.13.4~dfsg+~1.11.4-3
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :43 http://archive.ubuntu.com/ubuntu noble/main amd64 libjs-sphinxdoc all 7.2.6-6
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :30 http://security.ubuntu.com/ubuntu noble-security/main amd64 libstdc++-13-dev amd64 13.3.0-6ubuntu2~24.04.2
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :31 http://security.ubuntu.com/ubuntu noble-security/main amd64 g++-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.2
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :32 http://security.ubuntu.com/ubuntu noble-security/main amd64 g++-13 amd64 13.3.0-6ubuntu2~24.04.2
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :33 http://security.ubuntu.com/ubuntu noble-security/main amd64 libdpkg-perl all 1.22.6ubuntu6.7
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :34 http://security.ubuntu.com/ubuntu noble-security/main amd64 dpkg-dev all 1.22.6ubuntu6.7
+  Impossible de se connecter à security.ubuntu.com:http :
+Err :39 http://security.ubuntu.com/ubuntu noble-updates/main amd64 libexpat1-dev amd64 2.6.1-2ubuntu0.9
+  Impossible de se connecter à archive.ubuntu.com:http :
+Ign :44 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 zlib1g-dev amd64 1:1.3.dfsg-3.1ubuntu2.3
+Ign :45 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3.12-dev amd64 3.12.3-1ubuntu0.18
+Ign :46 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3-dev amd64 3.12.3-0ubuntu2.1
+Ign :47 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3.12-dev amd64 3.12.3-1ubuntu0.18
+Ign :48 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-dev amd64 3.12.3-0ubuntu2.1
+Ign :49 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-setuptools all 68.1.2-2ubuntu1.2
+Err :50 http://archive.ubuntu.com/ubuntu noble/universe amd64 python3-wheel all 0.42.0-2
+  Impossible de se connecter à archive.ubuntu.com:http :
+Ign :51 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3-pip all 24.0+dfsg-1ubuntu1.3
+Err :44 http://security.ubuntu.com/ubuntu noble-updates/main amd64 zlib1g-dev amd64 1:1.3.dfsg-3.1ubuntu2.3
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :45 http://security.ubuntu.com/ubuntu noble-updates/main amd64 libpython3.12-dev amd64 3.12.3-1ubuntu0.18
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :46 http://security.ubuntu.com/ubuntu noble-updates/main amd64 libpython3-dev amd64 3.12.3-0ubuntu2.1
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :47 http://security.ubuntu.com/ubuntu noble-updates/main amd64 python3.12-dev amd64 3.12.3-1ubuntu0.18
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :48 http://security.ubuntu.com/ubuntu noble-updates/main amd64 python3-dev amd64 3.12.3-0ubuntu2.1
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :49 http://security.ubuntu.com/ubuntu noble-updates/main amd64 python3-setuptools all 68.1.2-2ubuntu1.2
+  Impossible de se connecter à archive.ubuntu.com:http :
+Err :51 http://security.ubuntu.com/ubuntu noble-updates/universe amd64 python3-pip all 24.0+dfsg-1ubuntu1.3
+  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/b/binutils/binutils-common_2.42-4ubuntu2.12_amd64.deb  Connexion à security.ubuntu.com: 80 (91.189.91.83) impossible. - connect (111: Connexion refusée)
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/b/binutils/libsframe1_2.42-4ubuntu2.12_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/b/binutils/libbinutils_2.42-4ubuntu2.12_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/b/binutils/libctf-nobfd0_2.42-4ubuntu2.12_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/b/binutils/libctf0_2.42-4ubuntu2.12_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/b/binutils/libgprofng0_2.42-4ubuntu2.12_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/b/binutils/binutils-x86-64-linux-gnu_2.42-4ubuntu2.12_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/b/binutils/binutils_2.42-4ubuntu2.12_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/g/gcc-14/libcc1-0_14.2.0-4ubuntu2%7e24.04.2_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/g/gcc-14/libitm1_14.2.0-4ubuntu2%7e24.04.2_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/g/gcc-14/libasan8_14.2.0-4ubuntu2%7e24.04.2_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/g/gcc-14/liblsan0_14.2.0-4ubuntu2%7e24.04.2_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/g/gcc-14/libtsan2_14.2.0-4ubuntu2%7e24.04.2_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/g/gcc-14/libubsan1_14.2.0-4ubuntu2%7e24.04.2_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/g/gcc-14/libhwasan0_14.2.0-4ubuntu2%7e24.04.2_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/g/gcc-14/libquadmath0_14.2.0-4ubuntu2%7e24.04.2_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/g/gcc-13/libgcc-13-dev_13.3.0-6ubuntu2%7e24.04.2_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/g/gcc-13/gcc-13-x86-64-linux-gnu_13.3.0-6ubuntu2%7e24.04.2_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/g/gcc-13/gcc-13_13.3.0-6ubuntu2%7e24.04.2_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-defaults/gcc-x86-64-linux-gnu_13.2.0-7ubuntu1_amd64.deb  Connexion à archive.ubuntu.com: 80 (185.125.190.83) impossible. - connect (111: Connexion refusée)
+E: Impossible de récupérer http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-defaults/gcc_13.2.0-7ubuntu1_amd64.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/g/gcc-13/libstdc%2b%2b-13-dev_13.3.0-6ubuntu2%7e24.04.2_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/g/gcc-13/g%2b%2b-13-x86-64-linux-gnu_13.3.0-6ubuntu2%7e24.04.2_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/g/gcc-13/g%2b%2b-13_13.3.0-6ubuntu2%7e24.04.2_amd64.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-defaults/g%2b%2b-x86-64-linux-gnu_13.2.0-7ubuntu1_amd64.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-defaults/g%2b%2b_13.2.0-7ubuntu1_amd64.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://archive.ubuntu.com/ubuntu/pool/main/m/make-dfsg/make_4.3-4.1build2_amd64.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/d/dpkg/libdpkg-perl_1.22.6ubuntu6.7_all.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/b/bzip2/bzip2_1.0.8-5.1ubuntu0.1_amd64.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://archive.ubuntu.com/ubuntu/pool/main/l/lto-disabled-list/lto-disabled-list_47_all.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/d/dpkg/dpkg-dev_1.22.6ubuntu6.7_all.deb  Impossible de se connecter à security.ubuntu.com:http :
+E: Impossible de récupérer http://archive.ubuntu.com/ubuntu/pool/main/b/build-essential/build-essential_12.10ubuntu1_amd64.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://archive.ubuntu.com/ubuntu/pool/main/f/fakeroot/libfakeroot_1.33-1_amd64.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://archive.ubuntu.com/ubuntu/pool/main/f/fakeroot/fakeroot_1.33-1_amd64.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://archive.ubuntu.com/ubuntu/pool/main/j/javascript-common/javascript-common_11%2bnmu1_all.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://archive.ubuntu.com/ubuntu/pool/main/liba/libalgorithm-diff-perl/libalgorithm-diff-perl_1.201-1_all.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://archive.ubuntu.com/ubuntu/pool/main/liba/libalgorithm-diff-xs-perl/libalgorithm-diff-xs-perl_0.04-8build3_amd64.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://archive.ubuntu.com/ubuntu/pool/main/liba/libalgorithm-merge-perl/libalgorithm-merge-perl_0.08-5_all.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/e/expat/libexpat1-dev_2.6.1-2ubuntu0.9_amd64.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://archive.ubuntu.com/ubuntu/pool/main/libf/libfile-fcntllock-perl/libfile-fcntllock-perl_0.22-4ubuntu5_amd64.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://archive.ubuntu.com/ubuntu/pool/main/n/node-jquery/libjs-jquery_3.6.1%2bdfsg%2b%7e3.5.14-1_all.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://archive.ubuntu.com/ubuntu/pool/main/u/underscore/libjs-underscore_1.13.4%7edfsg%2b%7e1.11.4-3_all.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://archive.ubuntu.com/ubuntu/pool/main/s/sphinx/libjs-sphinxdoc_7.2.6-6_all.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/z/zlib/zlib1g-dev_1.3.dfsg-3.1ubuntu2.3_amd64.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/p/python3.12/libpython3.12-dev_3.12.3-1ubuntu0.18_amd64.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/p/python3-defaults/libpython3-dev_3.12.3-0ubuntu2.1_amd64.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/p/python3.12/python3.12-dev_3.12.3-1ubuntu0.18_amd64.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/p/python3-defaults/python3-dev_3.12.3-0ubuntu2.1_amd64.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/main/s/setuptools/python3-setuptools_68.1.2-2ubuntu1.2_all.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://archive.ubuntu.com/ubuntu/pool/universe/w/wheel/python3-wheel_0.42.0-2_all.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer http://security.ubuntu.com/ubuntu/pool/universe/p/python-pip/python3-pip_24.0%2bdfsg-1ubuntu1.3_all.deb  Impossible de se connecter à archive.ubuntu.com:http :
+E: Impossible de récupérer certaines archives, peut-être devrez-vous lancer apt-get update ou essayer avec --fix-missing ?
+goatjo@hp:~/tp2$ cd ~/tp2 && python3 ~/tp2/client_lourd.py
+Traceback (most recent call last):
+  File "/home/goatjo/tp2/client_lourd.py", line 17, in <module>
+    import pymysql
+ModuleNotFoundError: No module named 'pymysql'
+goatjo@hp:~/tp2$ 
